@@ -86,7 +86,7 @@
   });
 
   /* Portfolio filter */
-  var filters = document.querySelectorAll('.filter');
+  var filters = document.querySelectorAll('#portfolio .filter');
   filters.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cat = btn.dataset.filter;
@@ -96,6 +96,20 @@
       });
       document.querySelectorAll('.work').forEach(function (item) {
         item.hidden = cat !== '*' && item.dataset.cat !== cat;
+      });
+    });
+  });
+
+  /* Activity calendar: one year at a time */
+  var yearTabs = document.querySelectorAll('#activity .filter[data-year]');
+  yearTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      yearTabs.forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      document.querySelectorAll('.act-year').forEach(function (panel) {
+        panel.hidden = panel.dataset.year !== btn.dataset.year;
       });
     });
   });
