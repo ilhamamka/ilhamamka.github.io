@@ -159,6 +159,8 @@ button { font: inherit; color: inherit; }
 .eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 2px; background: var(--gradient); }
 .section__title { font-size: clamp(30px, 4vw, 42px); font-weight: 800; }
 .section__lead { margin-top: 14px; color: var(--text-muted); font-size: 17px; }
+.section__lead a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.section__lead a:hover { text-decoration: underline; }
 
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
